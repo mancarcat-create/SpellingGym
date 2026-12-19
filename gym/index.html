@@ -22,7 +22,7 @@ function listen(slow=false){
  if(!voiced||teacher||screen!==1||typeof Audio==='undefined')return
  const status=$('notice');status.textContent=''
  const file=q.audio.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')
- const a=clip=new Audio('aria/'+file+'.mp3?v=6f6e3520572148d3')
+ const a=clip=new Audio('aria/'+file+'.mp3?v=6647629706259b45')
  a.playbackRate=slow ? .76 : 1
  a.preservesPitch=true
  const issue=()=>{if(clip===a)status.textContent=t('Recording unavailable. Switch to Teacher or check the aria folder.','找不到录音，请切换教师模式或检查 aria 文件夹。')}
@@ -129,7 +129,7 @@ render()
 </script>
 <script>
 (()=>{if(!/^https?:$/.test(location.protocol))return
-const ver='6f6e3520572148d3',base='../';let busy=false
+const ver='6647629706259b45',base='../';let busy=false
 async function check(){
  if(busy||document.hidden||!(screen===0))return
  busy=true
