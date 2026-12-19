@@ -16,14 +16,19 @@ function previous(l){
  }
  return ''
 }
-let part=0
+let mixedPageIndex=0
+function showLessonPage(page){
+ mixedPageIndex=page
+ home()
+ $('mixedHeading').scrollIntoView({block:'start'})
+}
 function home(){
  onMenu=true;stop();$('warn').textContent=''
  const mixed=[],extra=[]
  D.lessons.forEach((l,i)=>(l.uid?.startsWith('core-mixed-')?mixed:extra).push(i))
  const card=i=>{let l=D.lessons[i];return '<section><small>'+Math.min(l.count,l.items.length)+' WORDS · '+l.passmark+'% TO PASS</small><h2>'+esc(l.name)+'</h2><div>'+esc(previous(l))+'</div><button class=go onclick="start('+i+')">Start →</button></section>'}
- const pages=Array.from({length:Math.ceil(mixed.length/12)},(_,i)=>'<button class="'+(part===i?'go':'')+'" onclick="part='+i+';home()">'+(12*i+1)+'–'+Math.min(12*i+12,mixed.length)+'</button>').join('')
- $('app').innerHTML='<article><small>ARIA　·　AMERICAN ENGLISH</small><h1>My lessons</h1>Get a pencil and paper. Listen, write, then check.</article>'+(extra.length?'<div class=cards>'+extra.map(card).join('')+'</div>':'')+(mixed.length?'<h2>Mixed practice</h2>'+pages+'<div class=cards>'+mixed.slice(part*12,part*12+12).map(card).join('')+'</div>':'')+(D.preview?'':'<a href="gym/index.html">Explore all 13 workouts →</a>')
+ const pages=Array.from({length:Math.ceil(mixed.length/12)},(_,i)=>'<button class="'+(mixedPageIndex===i?'go':'')+'" onclick="showLessonPage('+i+')">'+(12*i+1)+'–'+Math.min(12*i+12,mixed.length)+'</button>').join('')
+ $('app').innerHTML='<article><small>ARIA　·　AMERICAN ENGLISH</small><h1>My lessons</h1>Get a pencil and paper. Listen, write, then check.</article>'+(extra.length?'<div class=cards>'+extra.map(card).join('')+'</div>':'')+(mixed.length?'<h2 id=mixedHeading>Mixed practice</h2>'+pages+'<div class=cards>'+mixed.slice(mixedPageIndex*12,mixedPageIndex*12+12).map(card).join('')+'</div>':'')+(D.preview?'':'<a href="gym/index.html">Explore all 13 workouts →</a>')
  window.scrollTo(0,0)
 }
 function start(i,retry=false){window.scrollTo(0,0);onMenu=false;retrying=retry;num=i;lesson=D.lessons[i];items=retry?wrong.slice():(lesson.shuffle?mix(lesson.items):lesson.items).slice(0,lesson.count);n=score=0;wrong=[];next()}
@@ -44,7 +49,7 @@ hear()
 }
 function hear(slow=false){
 if(playing&&audio||plays>lesson.repeat)return
-let a=audio=new Audio(D.clips[word]+'?v=35eb11a5b6937647');playing=true;a.playbackRate=slow ? .76 : 1
+let a=audio=new Audio(D.clips[word]+'?v=6f6e3520572148d3');playing=true;a.playbackRate=slow ? .76 : 1
 function buttons(){for(let id of ['play','slow'])$(id).disabled=playing||plays>lesson.repeat}
 buttons()
 a.onended=()=>{if(audio!==a)return;playing=false;plays++;buttons();if(!started&&!done)begin()}
@@ -80,7 +85,7 @@ home()
 </script>
 <script>
 (()=>{if(!/^https?:$/.test(location.protocol))return
-const ver='35eb11a5b6937647',base='./';let busy=false
+const ver='6f6e3520572148d3',base='./';let busy=false
 async function check(){
  if(busy||document.hidden||!(onMenu))return
  busy=true
