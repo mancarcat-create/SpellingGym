@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Project C · My lessons</title>
+<style>
+body{max-width:760px;margin:5vh auto;padding:16px;background:#f4f6ee;color:#143e38;font:18px/1.6 system-ui}section,article{background:white;border-radius:24px;padding:24px;margin:16px 0}article{background:#ceecde}button,input,a{display:inline-block;font:inherit;color:inherit;background:#e5eee9;padding:11px 16px;border:0;border-radius:14px;margin:4px;max-width:90%}button,a{cursor:pointer}button:hover{outline:2px solid #598675}button:disabled{opacity:.5;cursor:default}b,small{letter-spacing:1px}h1{letter-spacing:-1px;line-height:1.1}input{background:white;border:2px solid #c1d5ce;font-size:24px}.go{background:#143e38;color:white}.hear{background:#ffce70}progress{width:100%;accent-color:#168a6c}#warn{color:#a44112}#tiles{font-size:25px;letter-spacing:3px;min-height:38px}#clock{float:right}
+</style>
+<b>PROJECT C　 /　 SPELLING GYM</b><div id=app></div><p id=warn role=status></p>
+<script>
+const D={"lessons": [{"name": "01 \u00b7 Short vowels", "group": "Short vowels", "modes": ["spell"], "count": 10, "repeat": 2, "delay": 5, "seconds": 0, "passmark": 80, "review": true, "shuffle": false, "hint": false, "uid": "db5b91d4558b799ccf9c", "items": ["cat", "bed", "pig", "cup", "bag", "pen", "dog", "sun"]}, {"name": "02 \u00b7 Long vowels", "group": "Long vowels", "modes": ["spell", "tiles"], "count": 10, "repeat": 2, "delay": 5, "seconds": 0, "passmark": 80, "review": true, "shuffle": false, "hint": false, "uid": "66e6f96a1c1338b585e6", "items": ["rain", "train", "day", "play", "night", "feet", "green", "boat", "coat"]}, {"name": "Unit 6 Textbook", "group": "Unit 6 Textbook", "modes": ["spell"], "count": 12, "repeat": 2, "delay": 5, "seconds": 0, "passmark": 80, "shuffle": false, "hint": false, "uid": "825cc4d412b70bd2d8b8", "items": ["laugh", "advice", "surprise", "chore", "brainstorm", "always", "cousin", "warm", "report", "wonderful", "birthday", "noodle"]}, {"name": "Unit 7 Textbook", "group": "Unit 7 Textbook", "modes": ["spell"], "count": 14, "repeat": 2, "delay": 5, "seconds": 0, "passmark": 80, "shuffle": false, "hint": false, "uid": "9253fc677a5b66215918", "items": ["teacher", "taxi", "worker", "student", "nurse", "farmer", "waiter", "doctor", "gardener", "cleaner", "policeman", "scientist", "enough", "parent"]}], "words": {"cat": {"g": "c.a.t", "s": "", "m": ""}, "bed": {"g": "b.e.d", "s": "", "m": ""}, "pig": {"g": "p.i.g", "s": "", "m": ""}, "cup": {"g": "c.u.p", "s": "", "m": ""}, "bag": {"g": "b.a.g", "s": "", "m": ""}, "pen": {"g": "p.e.n", "s": "", "m": ""}, "dog": {"g": "", "s": "", "m": ""}, "sun": {"g": "", "s": "", "m": ""}, "rain": {"g": "", "s": "", "m": ""}, "train": {"g": "t.r.ai.n", "s": "", "m": ""}, "day": {"g": "", "s": "", "m": ""}, "play": {"g": "", "s": "", "m": ""}, "night": {"g": "", "s": "", "m": ""}, "feet": {"g": "", "s": "", "m": ""}, "green": {"g": "g.r.ee.n", "s": "", "m": ""}, "boat": {"g": "", "s": "", "m": ""}, "coat": {"g": "", "s": "", "m": ""}, "laugh": {"g": "", "s": "", "m": ""}, "advice": {"g": "", "s": "", "m": ""}, "surprise": {"g": "", "s": "", "m": ""}, "chore": {"g": "", "s": "", "m": ""}, "brainstorm": {"g": "", "s": "", "m": ""}, "always": {"g": "", "s": "", "m": ""}, "cousin": {"g": "", "s": "", "m": ""}, "warm": {"g": "", "s": "", "m": ""}, "report": {"g": "", "s": "", "m": ""}, "wonderful": {"g": "", "s": "", "m": ""}, "birthday": {"g": "", "s": "", "m": ""}, "noodle": {"g": "", "s": "", "m": ""}, "teacher": {"g": "", "s": "", "m": "teach+er"}, "taxi": {"g": "", "s": "", "m": ""}, "worker": {"g": "", "s": "", "m": ""}, "student": {"g": "", "s": "", "m": ""}, "nurse": {"g": "", "s": "", "m": ""}, "farmer": {"g": "", "s": "", "m": ""}, "waiter": {"g": "", "s": "", "m": ""}, "doctor": {"g": "", "s": "", "m": ""}, "gardener": {"g": "", "s": "", "m": ""}, "cleaner": {"g": "", "s": "", "m": ""}, "policeman": {"g": "", "s": "", "m": ""}, "scientist": {"g": "", "s": "", "m": ""}, "enough": {"g": "", "s": "", "m": ""}, "parent": {"g": "", "s": "", "m": ""}}, "clips": {"cat": "gym/aria/cat.mp3", "bed": "gym/aria/bed.mp3", "pig": "gym/aria/pig.mp3", "cup": "gym/aria/cup.mp3", "bag": "gym/aria/bag.mp3", "pen": "gym/aria/pen.mp3", "dog": "gym/aria/dog.mp3", "sun": "gym/aria/sun-the-sun-is-hot.mp3", "rain": "gym/aria/rain-heavy-rain.mp3", "train": "gym/aria/train.mp3", "day": "gym/aria/day.mp3", "play": "gym/aria/play.mp3", "night": "gym/aria/night-at-night.mp3", "feet": "gym/aria/feet-my-feet-hurt.mp3", "green": "gym/aria/green.mp3", "boat": "gym/aria/boat-row-a-boat.mp3", "coat": "gym/aria/coat.mp3", "laugh": "gym/aria/laugh.mp3", "advice": "custom/advice.mp3", "surprise": "gym/aria/surprise.mp3", "chore": "custom/chore.mp3", "brainstorm": "custom/brainstorm.mp3", "always": "gym/aria/always.mp3", "cousin": "custom/cousin.mp3", "warm": "gym/aria/warm.mp3", "report": "custom/report.mp3", "wonderful": "gym/aria/wonderful.mp3", "birthday": "gym/aria/birthday.mp3", "noodle": "custom/noodle.mp3", "teacher": "gym/aria/teacher.mp3", "taxi": "custom/taxi.mp3", "worker": "custom/worker.mp3", "student": "gym/aria/student.mp3", "nurse": "custom/nurse.mp3", "farmer": "custom/farmer.mp3", "waiter": "custom/waiter.mp3", "doctor": "custom/doctor.mp3", "gardener": "custom/gardener.mp3", "cleaner": "custom/cleaner.mp3", "policeman": "custom/policeman.mp3", "scientist": "custom/scientist.mp3", "enough": "gym/aria/enough.mp3", "parent": "custom/parent.mp3"}, "preview": false}, $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let retrying=false,lesson,num,items,n,audio,timer,score,wrong,playing,done,locked,plays,word,mode,choices,picked,started,results={}
+try{results=JSON.parse(localStorage.classResults||'{}')}catch{}
+function stop(){clearInterval(timer);playing=false;if(audio){audio.onended=null;audio.pause();audio=null}}
+let onMenu=false
+function previous(l){
+ if(l.uid&&results[l.uid])return results[l.uid]
+ for(let k of Object.keys(results).reverse()){
+ try{let old=JSON.parse(k);if(old.name===l.name&&old.group===l.group)return results[k]}catch{}
+ }
+ return ''
+}
+function home(){onMenu=true;stop();$('warn').textContent='';$('app').innerHTML='<article><small>ARIA　·　AMERICAN ENGLISH</small><h1>My lessons</h1>Get a pencil and paper. Listen, write, then check.</article>'+D.lessons.map((l,i)=>'<section><small>LESSON '+(i+1)+' · '+Math.min(l.count,l.items.length)+' WORDS</small><h2>'+esc(l.name)+'</h2><p>Pass '+l.passmark+'%　'+esc(previous(l))+'</p><button class=go onclick="start('+i+')">Start →</button></section>').join('')+(D.preview?'':'<a href="gym/index.html">Explore all 13 workouts →</a>')}
+function start(i,retry=false){onMenu=false;retrying=retry;num=i;lesson=D.lessons[i];items=retry?wrong.slice():(lesson.shuffle?mix(lesson.items):lesson.items).slice(0,lesson.count);n=score=0;wrong=[];next()}
+function next(){
+stop();$('warn').textContent=''
+if(n===items.length){
+let pct=Math.round(score*100/n)
+if(!retrying)results[lesson.uid||JSON.stringify(lesson)]='Latest '+pct+'%'
+try{localStorage.classResults=JSON.stringify(results)}catch{}
+$('app').innerHTML='<article><h1>'+score+' / '+n+' · '+pct+'%</h1>'+(retrying?'Review complete':pct>=lesson.passmark?'Lesson passed!':'Keep practising.')+'</article><button onclick="home()">Lessons</button>'+(wrong.length?'<section>Write again · '+wrong.join(', ')+'<p><button class=go onclick="start(num,true)">Retry missed words</button></p></section>':'');return}
+word=items[n];mode=lesson.modes[n%lesson.modes.length];let v=D.words[word]
+if(mode==='stress'&&!v.s)mode='spell'
+if(mode==='sounds'&&!v.g)mode='spell'
+choices=mode==='tiles'?mix(v.g?v.g.split('.'):word.split('')):mode==='stress'?v.s.split('-').map((_,i)=>i+1):mode==='sounds'?Array.from({length:Math.max(5,v.g.split('.').length)},(_,i)=>i+1):[]
+done=false;locked=true;plays=0;picked=[];started=false
+$('app').innerHTML='<p><button onclick="home()">← Lessons</button> '+esc(lesson.name)+'</p><section><small>'+(n+1)+' / '+items.length+'</small><b id=clock></b><progress value="'+n+'" max="'+items.length+'"></progress><h2>'+({spell:'Listen and spell',tiles:'Build the word',stress:'Which beat is strongest?',sounds:'How many sounds?'})[mode]+'</h2><button class=hear id=play onclick="hear()">▶ Listen</button><button id=slow onclick="hear(true)">Slow</button><p id=note></p><div id=work></div><div id=result role=status></div></section>'
+hear()
+}
+function hear(slow=false){
+if(playing&&audio||plays>lesson.repeat)return
+let a=audio=new Audio(D.clips[word]+'?v=cbc7fbc4d7e532ea');playing=true;a.playbackRate=slow ? .76 : 1
+function buttons(){for(let id of ['play','slow'])$(id).disabled=playing||plays>lesson.repeat}
+buttons()
+a.onended=()=>{if(audio!==a)return;playing=false;plays++;buttons();if(!started&&!done)begin()}
+function fail(){if(audio!==a)return;playing=false;buttons();$('warn').textContent='Tap Listen. If sound is missing, check the audio files.'}
+$('warn').textContent='';a.play().catch(fail);a.onerror=fail
+}
+function begin(){
+started=true;let sec=lesson.delay,remain=lesson.seconds
+function tick(){
+if(done)return
+if(sec>0){$('note').textContent='Write on paper first · '+sec--+'s';return}
+if(locked){locked=false;$('note').textContent=lesson.hint&&['spell','tiles'].includes(mode)?word.length+' letters':'';draw()}
+if(remain>0)$('clock').textContent=remain--+'s'
+else if(lesson.seconds)grade('')
+else clearInterval(timer)
+}
+timer=setInterval(tick,1000);tick()
+}
+function draw(){
+if(mode==='spell'){$('work').innerHTML='<form onsubmit="event.preventDefault();grade($(\'answer\').value)"><input id=answer required autocomplete=off autocapitalize=none spellcheck=false aria-label="Type your answer"><button class=go>Check</button></form>';$('answer').focus();return}
+$('work').innerHTML=(mode==='tiles'?'<div id=tiles>'+picked.map(j=>choices[j]).join('')+'</div>':'')+choices.map((c,i)=>'<button '+(picked.includes(i)?'disabled':'')+' onclick="choose('+i+')">'+c+'</button>').join('')+(mode==='tiles'?'<p><button onclick="picked.pop();draw()">Undo</button><button class=go onclick="grade(picked.map(j=>choices[j]).join(\'\'))">Check</button></p>':'')
+}
+function choose(i){if(mode==='tiles'){picked.push(i);draw()}else grade(String(choices[i]))}
+function grade(x){
+if(locked||done)return
+done=true;stop();playing=false;let v=D.words[word],target=mode==='stress'?String(v.s.split('-').findIndex(x=>x===x.toUpperCase())+1):mode==='sounds'?String(v.g.split('.').length):word
+let ok=x.toLowerCase().trim().replaceAll('’',"'")===target
+if(ok)score++;else wrong.push(word)
+$('play').disabled=$('slow').disabled=true;$('clock').textContent='';$('note').textContent='';$('work').innerHTML=''
+$('result').innerHTML='<article>'+(ok?'Correct!':(x?'Your answer · '+esc(x):'Time is up')+'<br>Answer · '+target)+'<h2>'+word+'</h2>'+[v.g,v.s,v.m].filter(Boolean).map(esc).join('　')+'</article><button class=go id=go onclick="n++;next()">Continue →</button>';$('go').focus()
+}
+home()
+</script>
+<script>
+(()=>{if(!/^https?:$/.test(location.protocol))return
+const ver='cbc7fbc4d7e532ea',base='./';let busy=false
+async function check(){
+ if(busy||document.hidden||!(onMenu))return
+ busy=true
+ try{
+ let res=await fetch(base+'version.json?check='+Date.now(),{cache:'no-store'})
+ if(!res.ok)return
+ let v=(await res.json()).version
+ if(!/^[a-f0-9]{16}$/.test(v)||v===ver||!(onMenu))return
+ let u=new URL(location.href);if(u.searchParams.get('release')===v)return
+ u.searchParams.set('release',v);location.replace(u.href)
+ }catch(e){}finally{busy=false}
+}
+setInterval(check,60000);window.addEventListener('focus',check);document.addEventListener('visibilitychange',check);check()
+})()
+</script></html>

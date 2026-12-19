@@ -1,0 +1,147 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Spelling Gym · Project C</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f7f0;color:#182f35;margin:0 auto;padding:0 5% 50px;max-width:1120px;font:17px/1.5 'Avenir Next',system-ui,sans-serif}button,input{font:inherit;color:inherit;border:0;border-radius:15px;background:white;padding:12px 19px;font-weight:650}button{cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 3px 0 #17383b33}button:active{transform:scale(.97)}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 0;justify-content:space-between}header button{background:none;padding:9px 12px;font-size:15px}.logo{font-size:21px;font-weight:850;letter-spacing:-1px}.logo b,.primary{background:#163b39;color:white}.logo b{padding:6px 10px;border-radius:12px;margin-right:7px}.hero{background:#ccebdc;position:relative;overflow:hidden;border-radius:30px;padding:40px}.hero svg{position:absolute;width:41%;right:1%;bottom:0;max-height:100%}h1,h2,p{margin:9px 0 18px}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-2px}h2{margin-top:30px;letter-spacing:-.8px}small{font-size:12px;font-weight:800;letter-spacing:1.6px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{text-align:left;border:1px solid #e3e6dc;padding:20px;border-radius:20px;font-size:18px}.card span{display:block;font-size:14px;color:#56706c;font-weight:500;margin-top:5px}.tag{display:inline-block;padding:7px 12px;border-radius:11px;margin-bottom:14px;font-size:19px;min-width:48px;text-align:center}.panel{background:white;border-radius:26px;padding:clamp(16px,4vw,48px);max-width:760px;margin:auto;text-align:center}.panel button:not(.primary){background:#eef3ee}.panel .listen{background:#ffcf65!important;font-size:21px;margin:16px 4px}.panel h2{font-size:28px}.panel .row{justify-content:center}input{border:2px solid #afc9be;width:min(100%,380px);text-align:center;font-size:24px;letter-spacing:2px}.slot{display:inline-block;min-width:52px;border-bottom:3px solid #22544d;margin:5px;font-size:26px;font-weight:bold}.feedback{padding:16px;background:#e0f6e8;border-radius:16px;margin:16px auto}.wrong{background:#fff0d2}progress{width:100%;accent-color:#167c63}footer{color:#546662;font-size:13px;margin-top:26px}#notice{color:#ac4814}.active{background:#dfede5}
+@media(max-width:700px){main{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px;font-size:16px}.hero{padding:24px}.hero svg{width:34%;right:0}.hero p{max-width:68%;font-size:15px}.hero button{font-size:14px;padding:12px}.logo{width:100%}header{justify-content:start;padding:14px 0;gap:4px}.panel button{padding:12px}.hero h1{max-width:75%}}
+aside,article,details{background:white;border-radius:18px;margin:12px 0;padding:16px}aside p,article p{margin:6px 0;color:#506965;font-size:15px}article h2{margin:4px 0}#lesson{width:125px;padding:5px;font-size:18px}article{break-inside:avoid}@media print{header,button,footer{display:none}article{padding:6px;border-bottom:1px solid silver}}
+button[aria-pressed]{font-size:15px;padding:10px 14px}button[aria-pressed=true]{background:#17493f!important;color:white}#notice{text-align:center}</style>
+<header><a href="../index.html">← My lessons</a><div class=logo><b>C</b> Spelling Gym</div><nav><button onclick="home()">Today</button><button onclick="report()">Progress</button><button id=lang onclick="zh=!zh;save();render()">中文提示</button></nav></header>
+<div id=app></div><div id=notice role=status></div><footer>PROJECT C　 /　 SPELLING GYM　·　ARIA US　　<span id=storage></span></footer>
+<script>
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(random()*a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let db={stats:{},due:{},zh:false},local=true
+try{db=JSON.parse(localStorage.gymOne||"null")||db}catch{local=false}
+let zh=db.zh,screen=0,queue=[],pos=0,hits=0,answer='',done=false,tiles=[],used=[],q,voice
+function save(){db.zh=zh;try{localStorage.gymOne=JSON.stringify(db)}catch{local=false}}
+const t=(a,b)=>zh?b:a
+const teacher=false
+let voiced=!teacher&&db.voiced!==false,clip
+function mute(){if(clip){clip.pause();clip=null}}
+function setVoice(v){mute();voiced=v;db.voiced=v;save();render();if(v&&screen===1)listen()}
+function listen(slow=false){
+ mute()
+ if(!voiced||teacher||screen!==1||typeof Audio==='undefined')return
+ const status=$('notice');status.textContent=''
+ const file=q.audio.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')
+ const a=clip=new Audio('aria/'+file+'.mp3?v=cbc7fbc4d7e532ea')
+ a.playbackRate=slow ? .76 : 1
+ a.preservesPitch=true
+ const issue=()=>{if(clip===a)status.textContent=t('Recording unavailable. Switch to Teacher or check the aria folder.','找不到录音，请切换教师模式或检查 aria 文件夹。')}
+ a.onerror=issue
+ a.onended=()=>{if(clip===a)clip=null}
+ a.play().catch(e=>{if(clip===a){if(e.name==='NotAllowedError')status.textContent=t('Tap Listen to play.','请点击播放。');else issue()}})
+}
+function toggle(){return '<button onclick="setVoice(true)" aria-pressed="'+voiced+'">Aria · US</button> <button onclick="setVoice(false)" aria-pressed="'+!voiced+'">'+t('Teacher','老师领读')+'</button>'}
+
+let seed=1,lesson='101',plan=[],reviewing=false
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function readCard(v,j){
+let tips=['整词读两遍，不拆音。','两词之间停一秒，语调保持一致。','只读原词，不提示去音后的答案。','正常读整词两遍，不念字母。','读完整单词，不提示元音组合。','自然读两遍，不拍节奏。','保持自然重音，不刻意强调。','读原词，再说要加的词尾。','只读目标词，让学生找押韵词。','读合成后的整个词。','读单词，必要时补例句，再读单词。','只读原词，由学生按屏幕指令换字母。','自然朗读完整句子。']
+return '<article><small>'+ (j+1)+' / '+plan.length+'　'+modes[v.i][1]+'</small><h2>'+v.audio+'</h2>'+tips[v.i]+'<p>屏幕提示　'+(v.h||'—')+'　 ·　答案　<strong>'+v.r+'</strong>　'+v.d+'</p></article>'}
+const modes=[
+['3 •','Count the sounds','数音素','How many sounds do you hear?','听到几个音素？'],
+['≈','Sound pairs','辨音','Same word or different words?','两个词读音相同吗？'],
+['−','Take a sound away','去音','Remove the first sound. Type the new word.','去掉第一个音素，写出新词。'],
+['sh','Build a word','拼音块','Tap the tiles in sound order.','按听到的顺序选择字母组合。'],
+['ai','Vowel choices','元音组合','Which spelling fills the gap?','选出缺少的拼写。'],
+['••','Syllable beats','数音节','How many syllables?','有几个音节？'],
+['●','Find the stress','找重音','Which beat is strongest?','第几个音节重读？'],
+['+','Ending rules','词尾变化','Write the new word.','写出变化后的单词。'],
+['-at','Rhyme time','押韵','Which word rhymes with what you hear?','哪个词与听到的词押韵？'],
+['un','Word builder','构词','Join the parts to make a word.','组合词素，写出完整单词。'],
+['Aa','Listen & spell','听写','Listen and type the word.','听音写出单词。'],
+['✧','Alien words','虚构词','Change the first letter. Invent a word.','替换首字母，创造一个新词。'],
+['?','Sound twins','同音词','Complete the sentence.','根据句意选择同音词。']]
+const split=s=>s.split(' '),groups=split('c.a.t b.e.d p.i.g h.o.t c.u.p sh.i.p sh.ee.p f.i.sh ch.i.ck l.igh.t s.t.o.p s.p.l.a.sh b.l.a.ck b.r.u.sh s.n.ai.l t.r.ai.n th.i.n g.r.ee.n s.p.oo.n m.oo.n f.oa.m ch.ai.n b.ea.ch d.u.ck r.o.ck s.o.ck b.a.g p.e.n n.e.s.t f.r.o.g b.l.ue s.k.i.p s.t.a.m.p h.a.n.d sh.o.p e.gg i.n a.n.t u.p o.n m.a.p l.e.g sh.e.ll p.i.n k.i.ng s.i.ng w.i.ng b.a.n.k'.replace('b.a.n.k','b.a.n.d'))
+const syll=split('TA-ble RAB-bit ba-NA-na com-PU-ter fan-TAS-tic in-for-MA-tion EL-e-phant to-DAY a-BOUT LEM-on sup-PORT im-POR-tant a-WAY e-LE-ven to-MOR-row um-BREL-la re-MEM-ber SUN-set PIC-nic win-DOW'.replace('win-DOW','WIN-dow'))
+const pairs=split('ship/sheep bed/bad full/fool rice/lice fan/van thin/sin sit/seat fit/feet pen/pan cap/cup bag/back pig/pick')
+const vowels=split('r.ai.n tr.ai.n p.ai.nt sn.ai.l pl.ay st.ay d.ay aw.ay gr.ee.n sl.ee.p f.ee.t b.ea.ch t.ea.m dr.ea.m b.oa.t c.oa.t r.oa.d sn.ow gr.ow t.ow.n cl.ou.d sh.ou.t c.oi.n j.oi.n t.oy enj.oy')
+const endings=split('run+ing=running hop+ing=hopping swim+ing=swimming sit+ing=sitting skip+ing=skipping jump+ing=jumping rain+ing=raining make+ing=making smile+ing=smiling write+ing=writing happy+ness=happiness happy+er=happier baby+es=babies carry+ed=carried play+ed=played box+es=boxes stop+ed=stopped plan+ed=planned')
+const roots=split('un+happy re+play help+ful help+less dis+agree+ment mis+understand+ing un+kind+ness teach+er care+ful hope+less re+build un+fair+ly play+ful dark+ness quick+ly thank+ful')
+const twins=['I can ___ the stars.|see|sea','We swam in the ___.|sea|see','Please ___ your name.|write|right','Turn ___ at the gate.|right|write','I ate a juicy ___.|pear|pair','I need a ___ of socks.|pair|pear','Can you ___ me?|hear|here','Come over ___.|here|hear','The sky is ___.|blue|blew','The wind ___ all night.|blew|blue']
+const spell=[...new Set(split('apple banana lemon picnic rabbit sunset umbrella elephant computer important fantastic remember tomorrow eleven window table about away support today sister mother brother father family kitchen garden morning evening summer winter spring autumn windy sunny rainy stormy cloudy weather rainbow yellow orange purple pink brown white red grey silver golden little big small happy funny clever kind young old quiet fast slow quick soft cold warm dark hungry sleepy tired angry pretty ugly dirty clean rich poor long short tall strong weak sweet busy easy difficult beautiful wonderful favourite different because people friend answer enough Wednesday island school classroom teacher student pencil paper ruler book desk chair bag lunch playground lesson story picture letter number question music science sport cricket tennis football animal tiger lion monkey zebra horse snake spider chicken kitten puppy dog mouse duck sheep goat donkey cow fox frog bird parrot turtle shark whale dolphin bear kangaroo koala forest river mountain ocean beach sand stone tree leaf flower grass plant water fire earth planet star sun moon cloud snow rain wind road street bridge house home room door floor wall roof stairs bathroom bedroom village city country farm park shop market hospital library bus train bike boat plane truck bread milk cheese butter cake chocolate carrot potato tomato grape peach fruit breakfast dinner sugar juice meat soup pizza sandwich drink eat cook wash sleep jump run play skip walk talk listen look watch smile laugh sing dance help open close start finish bring find think learn spell draw build swim climb stand give take catch throw push pull pick drop carry follow visit enjoy forget understand again under over between behind beside inside outside before after never always sometimes often every other another together children child person women woman man men feet tooth teeth hands head face mouth nose eyes ears hair fingers legs knees black ship fish chick stop splash brush snail thin green spoon foam chain rock sock pen nest blue stamp shell king wing band bag cup pig bed cat map leg shop egg ant bus ring kite name game flame shape time smile stone cube tube night bright flight sight might tight paint day stay sleep dream team coat grow town shout coin join toy box joy jump sink swing string spring splash sharp chest check stick clock train track clap flag glass drum crab flat dress belt tent milk gift lunch bench match badge rabbit summer dinner happy baby helpful kindness careless slowly teacher replay unhappy swimming running jumping stopping making writing babies played carried bigger beginning library magic dragon queen castle princess pirate treasure secret adventure village holiday birthday party present candle balloon pocket ticket basket bottle button blanket pillow mirror flower tower lesson reason season message surprise mistake problem support').map(w=>w.toLowerCase()))]
+let pools=[groups,pairs,split('stop/top slip/lip clap/lap spin/pin frog/fog'.replace('frog/fog','snap/nap')+' trip/rip grin/rin'.replace(' grin/rin','')+' smell/mell'.replace('smell/mell','swing/wing')+' plane/pain'.replace('plane/pain','stone/tone')),groups,vowels,syll,syll,endings,split('light/kite cat/hat play/tray blue/shoe tree/key rain/plane cake/lake moon/spoon bed/red dog/frog fish/dish bear/chair'),roots,spell,split('cat/z bed/v pig/m cup/n duck/z fish/v sock/v bag/z pen/k log/z hat/v pin/z'),twins]
+function make(i,x){
+let g=x.split('.'),w=g.join(''),[a,b]=x.split('/'),s=x.split('-'),c=[],h='',d='',audio=w,r=w
+switch(i){
+case 0:r=String(g.length);c=split('2 3 4 5');d=g.join(' · ');break
+case 1:if(random()<.5)b=a;audio=a+', '+b;c=['Same','Different'];r=c[+(a!==b)];d=audio;break
+case 2:audio=a;r=b;d=a+' → '+b;break
+case 3:c=mix([...g,...mix(split('ea th ai k o a b ee sh').filter(y=>!g.includes(y))).slice(0,3)]);d=g.join(' · ');break
+case 4:r=g[1];h=g[0]+'__'+g[2];c=mix([r,...mix(split('ai ay ee ea oa ow ou oi oy').filter(y=>y!==r)).slice(0,3)]);d=w;break
+case 5:case 6:audio=s.join('').toLowerCase();r=String(i===5?s.length:s.findIndex(y=>y===y.toUpperCase())+1);c=split('1 2 3 4').slice(0,i===5?4:s.length);d=x;break
+case 7:[h,r]=x.split('=');audio=h.split('+')[0];h=h.replaceAll('+',' + ');d=/^(run|hop|swim|sit|skip|stop|plan)\+/.test(x)?'Double the final consonant.':/^(make|smile|write)/.test(x)?'Drop the final e.':/^(happy|baby|carry)/.test(x)?'Change y to i.':'Keep the base spelling.';break
+case 8:audio=a;r=b;c=mix([b,'sun','cup','bus']);d=a+' · '+b;break
+case 9:r=x.replaceAll('+','');audio=r;h=x.replaceAll('+',' + ');break
+case 10:{let clues={sun:'The sun is hot.',flower:'A red flower.',blue:'A blue sky.',meat:'We eat meat.',eyes:'Close your eyes.',feet:'My feet hurt.',hair:'Brush your hair.',bear:'A brown bear.',road:'A busy road.',plane:'The plane can fly.',rain:'Heavy rain.',night:'At night.',morning:'Good morning.',sunny:'A sunny day.',weather:'The weather is hot.',red:'The colour red.',nose:'Blow your nose.',weak:'I feel weak.',bread:'A loaf of bread.',time:'What time is it?',story:'Tell me a story.',bright:'A bright light.',sight:'My sense of sight.',band:'A rock band.',school:'We go to school.',quiet:'Please be quiet.',grey:'The colour grey.',summer:'A hot summer.',poor:'A poor family.',stone:'A heavy stone.',fast:'Run fast.',beach:'Sand on the beach.',queen:'The king and queen.',sweet:'Sweet like sugar.',boat:'Row a boat.',water:'Drink water.',fish:'A small fish.',check:'Check your work.',tired:'I feel tired.'};if(clues[w])audio=w+'. '+clues[w];break}
+case 11:audio=a;h=a+'　 '+a[0]+' → '+b;r=b+a.slice(1);d=a+' → '+r;break
+case 12:[h,r,b]=x.split('|');audio=h.replace('___',r);c=mix([r,b]);break}
+return {i,x,c,h,d,audio,r}}
+function home(){mute();screen=0;render()}
+function report(){mute();screen=2;render()}
+function due(all=false){return Object.values(db.due).filter(v=>all||v.at<=Date.now()).sort((a,b)=>a.at-b.at)}
+function start(i){
+reviewing=i===-2
+lesson=$('lesson')?.value?.trim()||lesson
+seed=Number(lesson)*101+i+2
+
+let tasks=i===-2?due(true).map(v=>[v.i,v.x]):i===-1?[...[0,1,3,4,5,6,7,8,9,10,12,10,2,11,10].map(j=>[j,pick(pools[j])])].slice(0,15):mix(pools[i]).slice(0,10).map(x=>[i,x])
+queue=tasks;plan=tasks.map(k=>make(...k));screen=1;pos=hits=0;next()}
+function next(){mute();done=false;answer='';used=[];if(pos===queue.length)screen=3;else q=plan[pos];render();listen()}
+function tap(n){if(done||used.includes(n)||used.length>=q.x.split('.').length)return;used.push(n);render()}
+function check(v){
+if(done)return
+answer=(v??(q.i===3?used.map(n=>q.c[n]).join(''):$('entry').value)).trim()
+if(!answer)return
+mute();done=true;let ok=answer.toLowerCase()===q.r.toLowerCase(),k=q.i+':'+q.x,st=db.stats[q.i]??={n:0,y:0},old=db.due[k]
+st.n++;if(ok){hits++;st.y++}
+if(!ok||old&&old.at<=Date.now()){
+let step=ok?old.step+1:0
+if(step>5)delete db.due[k];else db.due[k]={i:q.i,x:q.x,step,at:ok?Date.now()+[0,1,3,7,14,30][step]*86400000:0}
+}
+if((reviewing||voiced)&&!ok&&!queue.slice(pos+1).some(([i,x])=>i===q.i&&x===q.x)&&!queue.slice(0,pos).some(([i,x])=>i===q.i&&x===q.x)){queue.splice(pos+3,0,[q.i,q.x]);plan.splice(pos+3,0,q)}
+save();render()}
+function render(){
+$('notice').textContent=''
+
+let html='',review=due(true),ready=due().length
+$('storage').textContent=local?t('Saved on this browser','进度保存在当前浏览器'):t('Session only','仅本次有效')
+$('lang').textContent=zh?'English':'中文提示'
+if(screen===0)html=`<section class=hero><small>CLASS WORKOUT　 /　15</small><h1>Hear it. Build it.<br>Spell it.</h1><p>${t('15 activities, from sounds to sentences.','15 道混合练习，从听音到句子。')}</p><button class=primary onclick="start(-1)">${t('Start lesson','开始训练')}　→</button>
+<svg viewBox="0 0 370 270" aria-hidden="true"><ellipse cx="196" cy="248" rx="144" ry="12" fill="#a3d7be"/><g fill="#fffdf5"><circle cx="190" cy="142" r="110"/><path d="M30 45l6 17 17 6-17 5-6 18-6-18-17-5 17-6M321 22l6 18 18 6-18 6-6 18-6-18-18-6 18-6"/></g><path fill="#f9ae4a" d="M112 114L103 43Q104 24 125 39L168 65Q196 59 214 65L258 35Q274 28 273 48L265 118Q310 229 190 228Q64 224 112 114"/><path d="M90 146C69 0 310 0 289 146" fill="none" stroke="#183f40" stroke-width="13"/><g fill="#246d64" stroke="#183f40" stroke-width="6"><rect x="73" y="104" width="36" height="69" rx="17"/><rect x="270" y="104" width="36" height="69" rx="17"/></g><g fill="#193839"><ellipse cx="151" cy="126" rx="6" ry="10"/><ellipse cx="225" cy="126" rx="6" ry="10"/><path d="M178 137Q188 132 198 137L188 146Z"/></g><path d="M172 149q8 11 16-3 8 14 16 3" fill="none" stroke="#193839" stroke-width="4"/>${['sh','i','p'].map((x,i)=>`<g transform="translate(${63+i*88} 177) rotate(${i*7-7} 40 35)"><rect width="80" height="70" rx="15" fill="${['#ff875e','#ffd469','#a9aff6'][i]}"/><text x="40" y="46" text-anchor="middle" font-size="34" font-weight="bold" fill="#183839">${x}</text></g>`).join('')}</svg></section>
+<h2>${t('Skill practice','专项训练')}</h2><main>${modes.map(([icon,name,cn],i)=>`<button class=card onclick="start(${i})"><div class=tag style="background:${['#ffe3bf','#d9e2ff','#d2f0e2','#ffdbd1'][i%4]}">${icon}</div><br>${name}<span>${zh?cn+' · ':''}${pools[i].length} ${t('items','题')}　↗</span></button>`).join('')}</main>`
+if(screen===2)html=`<h1>${t('Your progress','训练记录')}</h1><p>${ready} ${t('due now','待复习')} · ${review.length} ${t('in review','复习队列')}</p>${review.length?'<button class=primary onclick="start(-2)">Review →</button>':''}<h2>${t('Correct / attempts','正确次数 / 尝试次数')}</h2><main>${modes.map((m,i)=>{let s=db.stats[i]||{y:0,n:0};return `<button class=card onclick="start(${i})">${m[1]}<progress value="${s.y}" max="${s.n||1}"></progress>${s.y} / ${s.n}</button>`}).join('')}</main>`
+if(screen===3)html=`<section class=panel><small>WORKOUT COMPLETE</small><h1>${hits} / ${pos}</h1><p>${t('Correct answers, including retries','答对次数，含重试')} · ${ready} ${t('due now','待复习')}</p><button onclick="report()">Progress</button> <button class=primary onclick="home()">Home →</button></section>`
+if(screen===1){
+let {i,h,r,d,c}=q,m=modes[i],ok=answer.toLowerCase()===r.toLowerCase()
+html=`<section class=panel><small>${m[1].toUpperCase()}　·　${pos+1} / ${queue.length}</small><progress value="${pos+Number(done)}" max="${queue.length}"></progress><h2>${m[zh?4:3]}</h2><div>${toggle()}</div>${voiced?'<button class="listen" onclick="listen()">▶ '+t('Listen','播放')+'</button> <button onclick="listen(true)">'+t('Slow','慢放')+'</button>':'<p>Lesson '+lesson+' · '+t('Listen to your teacher','请听老师朗读')+'</p>'}<h2>${h}</h2>
+${done?`<div class="feedback ${ok?'':'wrong'}" role=status>${ok?t('Well done!','答对了！'):t('Try this again soon','稍后再练')}<h2>${r}</h2>${d&&d!==r?d:''}<div id=mine></div></div><button class=primary id=go onclick="pos++;next()">${t('Continue','继续')}　→</button>`:
+i===3?`<p>${q.x.split('.').map((_,j)=>'<span class=slot>'+(c[used[j]]||' ')+'</span>').join('')}</p><div class=row>${c.map((x,j)=>`<button ${used.includes(j)?'disabled style="opacity:.3"':''} onclick="tap(${j})">${x}</button>`).join('')}</div><br><button onclick="used.pop();render()">⌫</button> <button class=primary onclick="check()">Check</button>`:
+c.length?`<div class=row>${c.map((x,j)=>`<button onclick="check(q.c[${j}])">${x}</button>`).join('')}</div>`:`<form onsubmit="event.preventDefault();check()"><input id=entry aria-label="Your answer" autocomplete=off autocapitalize=none spellcheck=false maxlength=32 required><p><button class=primary>Check →</button></p></form>`}</section>`
+}
+if(screen===0)html='<aside><b>'+(teacher?'教师朗读稿 · 请勿投屏':toggle())+'</b>　Lesson <input id="lesson" aria-label="Lesson number" type="number" min="1" max="999999" value="'+lesson+'" onchange="lesson=this.value=String(Math.max(1,Math.min(999999,Math.floor(Number(this.value)||101))))"><p>'+ (teacher?'与学生使用同一课号，选择相同练习。换课号即可换题。':(voiced?t('Listen, replay or slow down. Change the lesson number for a fresh set.','自动朗读，可重播或慢放。更换课号可换题。'):t('Match your teacher’s lesson number and activity.','和老师选择相同课号与练习。')))+'</p></aside>'+html
+if(teacher&&screen===1)html='<aside>教师专用　·　Lesson '+lesson+'　<button onclick="window.print()">打印朗读稿</button></aside>'+plan.map(readCard).join('')
+if(!teacher&&!voiced&&reviewing&&screen===1)html+='<details><summary>Individual review · 教师单独查看朗读稿</summary>'+readCard(q,pos)+'</details>'
+$('app').innerHTML=html
+if(q&&$('mine')&&answer.toLowerCase()!==q.r.toLowerCase())$('mine').textContent=t('Your answer: ','你的答案：')+answer
+$('entry')?.focus();$('go')?.focus();if(!used.length||done)window.scrollTo(0,0)
+}
+render()
+</script>
+<script>
+(()=>{if(!/^https?:$/.test(location.protocol))return
+const ver='cbc7fbc4d7e532ea',base='../';let busy=false
+async function check(){
+ if(busy||document.hidden||!(screen===0))return
+ busy=true
+ try{
+ let res=await fetch(base+'version.json?check='+Date.now(),{cache:'no-store'})
+ if(!res.ok)return
+ let v=(await res.json()).version
+ if(!/^[a-f0-9]{16}$/.test(v)||v===ver||!(screen===0))return
+ let u=new URL(location.href);if(u.searchParams.get('release')===v)return
+ u.searchParams.set('release',v);location.replace(u.href)
+ }catch(e){}finally{busy=false}
+}
+setInterval(check,60000);window.addEventListener('focus',check);document.addEventListener('visibilitychange',check);check()
+})()
+</script></html>
