@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{background:#f7f7f0;color:#182f35;margin:0 auto;padding:0 5% 50px;max-width:1120px;font:17px/1.5 'Avenir Next',system-ui,sans-serif}button,input{font:inherit;color:inherit;border:0;border-radius:15px;background:white;padding:12px 19px;font-weight:650}button{cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 3px 0 #17383b33}button:active{transform:scale(.97)}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 0;justify-content:space-between}header button{background:none;padding:9px 12px;font-size:15px}.logo{font-size:21px;font-weight:850;letter-spacing:-1px}.logo b,.primary{background:#163b39;color:white}.logo b{padding:6px 10px;border-radius:12px;margin-right:7px}.hero{background:#ccebdc;position:relative;overflow:hidden;border-radius:30px;padding:40px}.hero svg{position:absolute;width:41%;right:1%;bottom:0;max-height:100%}h1,h2,p{margin:9px 0 18px}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-2px}h2{margin-top:30px;letter-spacing:-.8px}small{font-size:12px;font-weight:800;letter-spacing:1.6px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{text-align:left;border:1px solid #e3e6dc;padding:20px;border-radius:20px;font-size:18px}.card span{display:block;font-size:14px;color:#56706c;font-weight:500;margin-top:5px}.tag{display:inline-block;padding:7px 12px;border-radius:11px;margin-bottom:14px;font-size:19px;min-width:48px;text-align:center}.panel{background:white;border-radius:26px;padding:clamp(16px,4vw,48px);max-width:760px;margin:auto;text-align:center}.panel button:not(.primary){background:#eef3ee}.panel .listen{background:#ffcf65!important;font-size:21px;margin:16px 4px}.panel h2{font-size:28px}.panel .row{justify-content:center}input{border:2px solid #afc9be;width:min(100%,380px);text-align:center;font-size:24px;letter-spacing:2px}.slot{display:inline-block;min-width:52px;border-bottom:3px solid #22544d;margin:5px;font-size:26px;font-weight:bold}.feedback{padding:16px;background:#e0f6e8;border-radius:16px;margin:16px auto}.wrong{background:#fff0d2}progress{width:100%;accent-color:#167c63}footer{color:#546662;font-size:13px;margin-top:26px}#notice{color:#ac4814}.active{background:#dfede5}
 @media(max-width:700px){main{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px;font-size:16px}.hero{padding:24px}.hero svg{width:34%;right:0}.hero p{max-width:68%;font-size:15px}.hero button{font-size:14px;padding:12px}.logo{width:100%}header{justify-content:start;padding:14px 0;gap:4px}.panel button{padding:12px}.hero h1{max-width:75%}}
 aside,article,details{background:white;border-radius:18px;margin:12px 0;padding:16px}aside p,article p{margin:6px 0;color:#506965;font-size:15px}article h2{margin:4px 0}#lesson{width:125px;padding:5px;font-size:18px}article{break-inside:avoid}@media print{header,button,footer{display:none}article{padding:6px;border-bottom:1px solid silver}}
-button[aria-pressed]{font-size:15px;padding:10px 14px}button[aria-pressed=true]{background:#17493f!important;color:white}#notice{text-align:center}</style>
+button[aria-pressed]{font-size:15px;padding:10px 14px}button[aria-pressed=true]{background:#17493f!important;color:white}#notice{text-align:center}</style><style>.diagnosis{background:#fff9ea;color:#193f38;text-align:left;padding:16px;border:1px solid #efd497;border-left:5px solid #dc9220;border-radius:14px;margin:12px 0;line-height:1.5;font:17px/1.5 system-ui;overflow-wrap:anywhere;scroll-margin-top:20px}.diagnosis .pair{display:flex;flex-wrap:wrap;gap:10px 24px;margin:10px 0}.diagnosis .pair span{display:block;font-size:14px;color:#52625b}.diagnosis .pair strong{font-size:25px}.diagnosis mark{background:#ffdc76;color:#342400;border-radius:4px}.diagnosis .label{font-size:14px;font-weight:750;color:#865015}.diagnosis .kind{font-weight:700;margin:6px 0}.diagnosis del{color:#9b4032}</style>
 <header><a href="../index.html">← My lessons</a><div class=logo><b>C</b> Spelling Gym</div><nav><button onclick="home()">Today</button><button onclick="report()">Progress</button><button id=lang onclick="zh=!zh;save();render()">中文提示</button></nav></header>
 <div id=app></div><div id=notice role=status></div><footer>PROJECT C　 /　 SPELLING GYM　·　ARIA US　　<span id=storage></span></footer>
 <script>
@@ -22,7 +22,7 @@ function listen(slow=false){
  if(!voiced||teacher||screen!==1||typeof Audio==='undefined')return
  const status=$('notice');status.textContent=''
  const file=q.audio.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')
- const a=clip=new Audio('aria/'+file+'.mp3?v=6647629706259b45')
+ const a=clip=new Audio('aria/'+file+'.mp3?v=ffe2b70dac49ced2')
  a.playbackRate=slow ? .76 : 1
  a.preservesPitch=true
  const issue=()=>{if(clip===a)status.textContent=t('Recording unavailable. Switch to Teacher or check the aria folder.','找不到录音，请切换教师模式或检查 aria 文件夹。')}
@@ -88,6 +88,56 @@ let tasks=i===-2?due(true).map(v=>[v.i,v.x]):i===-1?[...[0,1,3,4,5,6,7,8,9,10,12
 queue=tasks;plan=tasks.map(k=>make(...k));screen=1;pos=hits=0;next()}
 function next(){mute();done=false;answer='';used=[];if(pos===queue.length)screen=3;else q=plan[pos];render();listen()}
 function tap(n){if(done||used.includes(n)||used.length>=q.x.split('.').length)return;used.push(n);render()}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function diagnose(w,a){
+ if(!a)return {kind:'No answer',start:0,end:w.length}
+ let start=0,end=w.length,j=a.length
+ while(start<end&&w[start]===a[start])start++
+ while(end>start&&j>start&&w[end-1]===a[j-1]){end--;j--}
+ let need=w.slice(start,end),got=a.slice(start,j),kind='Spelling check'
+ if(!got&&need.length===1&&/[bcdfghjklmnpqrstvwxyz]/.test(need)&&need===w[start-1]){
+  start--
+  kind=/^(stopped|planned|skipped|hopped|running|swimming|sitting|getting|shopping|bigger|biggest)$/.test(w)?'Endings':'Double consonants'
+ }else if(['teacher','sister','brother','mother','father','water','winter','summer'].includes(w)&&a===w.slice(0,-2)+'a'){kind='Quiet syllables';start=w.length-2;end=w.length}
+ else if(need.length===2&&need===got.split('').reverse().join(''))kind='Letter order'
+ else if(!got&&/^[aeiou]+$/.test(need)&&(/[aeiou]/.test(w[start-1]||'')||/[aeiou]/.test(w[end]||'')))kind='Vowel spellings'
+ else if(/^[aeiouy]+$/.test(need)&&/^[aeiouy]+$/.test(got)||/^[aeiouy]+[^aeiouy]+$/.test(need)&&got.endsWith('e')&&need.replace(/^[aeiouy]+/,'')===got.slice(0,-1))kind='Vowel spellings'
+ else if(!got&&need.length===1&&w.slice(start,start+3)==='tch'){kind='Consonant teams';end=start+3}
+ else if(!got)kind='Missing letters'
+ else if(!need)kind='Extra letters'
+ if(kind==='Vowel spellings'){
+  while(start>0&&/[aeiou]/.test(w[start-1]))start--
+  while(end<w.length&&/[aeiou]/.test(w[end]))end++
+  if(/^[aeiou]+[^aeiou]+$/.test(need)&&got.endsWith('e'))end=start+w.slice(start).match(/^[aeiou]+/)[0].length
+ }
+ if(start===end){start=Math.max(0,start-1);end=Math.min(w.length,end+1)}
+ return {kind,start,end}
+}
+function marked(w,d){return esc(w.slice(0,d.start))+'<mark>'+esc(w.slice(d.start,d.end))+'</mark>'+esc(w.slice(d.end))}
+const categoryCN={'Double consonants':'辅音双写','Vowel spellings':'元音拼写','Consonant teams':'辅音组合','Endings':'词尾变化','Quiet syllables':'非重读音节','Letter order':'字母顺序','Missing letters':'漏写字母','Extra letters':'多写字母','Spelling check':'拼写对照','No answer':'未作答'}
+function diagnosticCard(w,a){
+ const d=diagnose(w,a.toLowerCase().trim().replaceAll('’',"'"))
+ const piece=esc(w.slice(d.start,d.end))
+ const guide={
+ 'Double consonants':'这里要写两个相同的辅音字母 '+piece+'。遮住答案再写一次。',
+ 'Vowel spellings':'注意这里的元音拼写 '+piece+'。读一遍，再遮住重写。',
+ 'Consonant teams':'把 '+piece+' 看成一个组合，听音时一起写。',
+ 'Endings':'加词尾前，注意这里需要双写的辅音 '+piece+'。',
+ 'Quiet syllables':'词尾读得轻，仍要写出 '+piece+'。',
+ 'Letter order':'这两个字母的位置反了。按 '+piece+' 的顺序再写一次。',
+ 'Missing letters':'补上漏掉的 '+piece+'，再写完整的词。',
+ 'Extra letters':'对照标记的位置，找出多写的字母。',
+ 'Spelling check':'对照黄色部分，读一遍，遮住答案再试一次。',
+ 'No answer':'再听一次，先在纸上试着拼写。'
+ }
+ return '<div class="diagnosis"><div class="label">拼写诊断 · Spelling diagnosis</div><div class="pair"><div><span>你的拼写 · You wrote</span><strong><del>'+esc(a||'—')+'</del></strong></div><div><span>正确拼写 · Correct</span><strong>'+marked(w,d)+'</strong></div></div><div class="kind">'+categoryCN[d.kind]+' · '+d.kind+'</div>'+guide[d.kind]+'</div>'
+}
+
+function workoutHint(i,r,a){
+ if([2,3,7,9,10,11].includes(i))return diagnosticCard(r,a)
+ const hints={0:'逐个数听到的音素，两个字母也可能只发一个音。',1:'再听两个词，比较开头、中间和结尾的音。',4:'听中间的元音，再选填空缺的字母组合。',5:'每听到一个音节就拍一下手。',6:'再听一遍，找出读得最突出的音节。',8:'从重读元音开始，比较后面的声音是否一致。',12:'两个词读音相同，结合整句意思选词。'}
+ return '<div class="diagnosis"><div class="label">练习诊断 · '+modes[i][1]+'</div>'+hints[i]+'</div>'
+}
 function check(v){
 if(done)return
 answer=(v??(q.i===3?used.map(n=>q.c[n]).join(''):$('entry').value)).trim()
@@ -114,7 +164,7 @@ if(screen===3)html=`<section class=panel><small>WORKOUT COMPLETE</small><h1>${hi
 if(screen===1){
 let {i,h,r,d,c}=q,m=modes[i],ok=answer.toLowerCase()===r.toLowerCase()
 html=`<section class=panel><small>${m[1].toUpperCase()}　·　${pos+1} / ${queue.length}</small><progress value="${pos+Number(done)}" max="${queue.length}"></progress><h2>${m[zh?4:3]}</h2><div>${toggle()}</div>${voiced?'<button class="listen" onclick="listen()">▶ '+t('Listen','播放')+'</button> <button onclick="listen(true)">'+t('Slow','慢放')+'</button>':'<p>Lesson '+lesson+' · '+t('Listen to your teacher','请听老师朗读')+'</p>'}<h2>${h}</h2>
-${done?`<div class="feedback ${ok?'':'wrong'}" role=status>${ok?t('Well done!','答对了！'):t('Try this again soon','稍后再练')}<h2>${r}</h2>${d&&d!==r?d:''}<div id=mine></div></div><button class=primary id=go onclick="pos++;next()">${t('Continue','继续')}　→</button>`:
+${done?`<div class="feedback ${ok?'':'wrong'}" role=status>${ok?t('Well done!','答对了！'):t('Try this again soon','稍后再练')}${ok||![2,3,7,9,10,11].includes(i)?'<h2>'+r+'</h2>':''}${ok?'':workoutHint(i,r,answer)}${d&&d!==r?d:''}<div id=mine></div></div><button class=primary id=go onclick="pos++;next()">${t('Continue','继续')}　→</button>`:
 i===3?`<p>${q.x.split('.').map((_,j)=>'<span class=slot>'+(c[used[j]]||' ')+'</span>').join('')}</p><div class=row>${c.map((x,j)=>`<button ${used.includes(j)?'disabled style="opacity:.3"':''} onclick="tap(${j})">${x}</button>`).join('')}</div><br><button onclick="used.pop();render()">⌫</button> <button class=primary onclick="check()">Check</button>`:
 c.length?`<div class=row>${c.map((x,j)=>`<button onclick="check(q.c[${j}])">${x}</button>`).join('')}</div>`:`<form onsubmit="event.preventDefault();check()"><input id=entry aria-label="Your answer" autocomplete=off autocapitalize=none spellcheck=false maxlength=32 required><p><button class=primary>Check →</button></p></form>`}</section>`
 }
@@ -122,14 +172,14 @@ if(screen===0)html='<aside><b>'+(teacher?'教师朗读稿 · 请勿投屏':toggl
 if(teacher&&screen===1)html='<aside>教师专用　·　Lesson '+lesson+'　<button onclick="window.print()">打印朗读稿</button></aside>'+plan.map(readCard).join('')
 if(!teacher&&!voiced&&reviewing&&screen===1)html+='<details><summary>Individual review · 教师单独查看朗读稿</summary>'+readCard(q,pos)+'</details>'
 $('app').innerHTML=html
-if(q&&$('mine')&&answer.toLowerCase()!==q.r.toLowerCase())$('mine').textContent=t('Your answer: ','你的答案：')+answer
-$('entry')?.focus();$('go')?.focus();if(!used.length||done)window.scrollTo(0,0)
+if(q&&![2,3,7,9,10,11].includes(q.i)&&$('mine')&&answer.toLowerCase()!==q.r.toLowerCase())$('mine').textContent=t('Your answer: ','你的答案：')+answer
+$('entry')?.focus();$('go')?.focus();if(done&&document.querySelector('.diagnosis'))document.querySelector('.diagnosis').scrollIntoView({block:'center'});else if(!used.length||done)window.scrollTo(0,0)
 }
 render()
 </script>
 <script>
 (()=>{if(!/^https?:$/.test(location.protocol))return
-const ver='6647629706259b45',base='../';let busy=false
+const ver='ffe2b70dac49ced2',base='../';let busy=false
 async function check(){
  if(busy||document.hidden||!(screen===0))return
  busy=true
