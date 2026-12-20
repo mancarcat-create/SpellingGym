@@ -8,8 +8,8 @@ body{max-width:760px;margin:5vh auto;padding:16px;background:#f4f6ee;color:#143e
 .gymnav a{margin:0;text-align:center;font-weight:700;flex:1;text-decoration:none;background:transparent;padding:9px 3px;font-size:clamp(15px,4vw,18px)}
 .gymnav [aria-current=page],#pg .on{color:white;background:#14584d}
 #pg [hidden]{display:none!important}#pg .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:5px}#pg .tabs button{margin:0;padding:8px 12px;font-size:16px}
-#pg #tabs{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(123px,1fr));align-items:stretch}
-#pg #tabs button{font-size:15px;font-weight:650;line-height:1.45}
+#pg #tabs{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#pg #tabs button{overflow-wrap:anywhere;padding:9px 4px;font-size:15px;font-weight:650;line-height:1.45}
 #pg .sp{flex:1}#pg .hint{font-size:16px;color:#42635d}#pg .r{color:#bd3828;font-weight:700}
 #pg .syl{display:inline-block;border-bottom:3px solid #2c8173;line-height:1.25;margin:0 4px}
 #pg .w{display:flex;width:100%;max-width:none;background:#fff;border:2px solid #dce8df;align-items:center;justify-content:center;margin:8px 0;position:relative;font:clamp(25px,5vw,36px)/1.2 Arial;padding:12px 35px;letter-spacing:1px}
@@ -223,7 +223,7 @@ if(teacherRead){$('play').hidden=$('slow').hidden=true;$('play').style.display=$
 }
 function hear(slow=false){
 if(playing&&audio||plays>lesson.repeat)return
-let a=audio=new Audio(D.clips[word]+'?v=6ba56b9159850a2a');playing=true;a.playbackRate=slow ? .76 : 1
+let a=audio=new Audio(D.clips[word]+'?v=6e8bf9914222ddff');playing=true;a.playbackRate=slow ? .76 : 1
 function buttons(){for(let id of ['play','slow'])$(id).disabled=playing||plays>lesson.repeat}
 buttons()
 a.onended=()=>{if(audio!==a)return;playing=false;plays++;buttons();if(!started&&!done)begin()}
@@ -311,7 +311,15 @@ list.onclick=e=>{
  a.play().catch(a.onerror)
 }
 const rid=()=>Date.now()+'-'+Math.random()
-const T=[["short","Short Vowel 短元音","CVC：红色=元音字母"],["long","Long Vowel 长元音","VCe（silent e）：红色=元音字母"],["dip","Diphthong 复合元音","红色=复合元音"],["dig","Digraph 复合辅音","红色=digraph"],["two","2 Syllables 双音节","下划线=音节"]];
+const T=[["short","Short Vowel 短元音","CVC：红色=元音字母"],["long","Long Vowel 长元音","VCe（silent e）：红色=元音字母"],["dip","Diphthong 复合元音","红色=复合元音"],["dig","Digraph 辅音字母组合","红色字母组合共同表示一个音"],["two","2 Syllables 双音节","下划线=音节"]];
+const blendPools={}
+for(const w of Object.keys(clips)){
+ const prefix=w.match(/^(scr|str|spl|spr|bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|sl|sm|sn|sp|st|sk|sw|tr|tw|sc)(?=[aeiouy])/)?.[1]
+ if(prefix&&!/^sc[eiy]/.test(w))(blendPools[prefix]??=[]).push(w+':'+prefix)
+}
+const pairs=Object.keys(blendPools).filter(k=>k.length===2)
+const triples=Object.keys(blendPools).filter(k=>k.length===3)
+if(pairs.length>=4&&triples.length)T.splice(4,0,['blend','Consonant Blends 辅音连缀','红色部分连起来读，保留每个辅音，中间不加元音'])
 let cur="short";
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const decks={},prev={};
@@ -324,6 +332,10 @@ function take(k,pool,n){
   prev[k]=out;return out;
 }
 function html(w,t){
+  if(t==='blend'){
+    const [word,prefix]=w.split(':')
+    return '<span class="r">'+prefix+'</span>'+word.slice(prefix.length)
+  }
   if(t==="two")return w.split("|").map(x=>`<span class="syl">${x}</span>`).join("");
   if(t==="short"||t==="long"){const i=t==="short"?1:w.length-3;return w.slice(0,i)+`<span class="r">${w[i]}</span>`+w.slice(i+1)}
   const [x,p]=w.split(":");return x.split(p).join(`<span class="r">${p}</span>`);
@@ -331,7 +343,10 @@ function html(w,t){
 function render(){
   const t=cur;let words;
   if(t==="short"||t==="long")words=Object.keys(D[t]).map(v=>take(t+v,D[t][v],1)[0]);
-  else words=take(t,D[t],5);
+  else if(t==='blend'){
+   const keys=[...take('pairKeys',pairs,4),...take('tripleKeys',triples,1)]
+   words=shuf(keys.map(k=>take('blend-'+k,blendPools[k],1)[0]))
+  }else words=take(t,D[t],5);
   silence()
   list.innerHTML=words.map(w=>`<button class="w" data-word="${plain(w)}" aria-label="Play ${plain(w)}"><span>${html(w,t)}</span></button>`).join("");
 }
@@ -429,7 +444,7 @@ if(location.hash==='#phonics')route()
 </script>
 <script>
 (()=>{if(!/^https?:$/.test(location.protocol))return
-const ver='6ba56b9159850a2a',base='./';let busy=false
+const ver='6e8bf9914222ddff',base='./';let busy=false
 async function check(){
  if(busy||document.hidden||!(onMenu))return
  busy=true
