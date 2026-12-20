@@ -4,7 +4,7 @@
 @media(max-width:700px){main{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px;font-size:16px}.hero{padding:24px}.hero svg{width:34%;right:0}.hero p{max-width:68%;font-size:15px}.hero button{font-size:14px;padding:12px}.logo{width:100%}header{justify-content:start;padding:14px 0;gap:4px}.panel button{padding:12px}.hero h1{max-width:75%}}
 aside,article,details{background:white;border-radius:18px;margin:12px 0;padding:16px}aside p,article p{margin:6px 0;color:#506965;font-size:15px}article h2{margin:4px 0}#lesson{width:125px;padding:5px;font-size:18px}article{break-inside:avoid}@media print{header,button,footer{display:none}article{padding:6px;border-bottom:1px solid silver}}
 button[aria-pressed]{font-size:15px;padding:10px 14px}button[aria-pressed=true]{background:#17493f!important;color:white}#notice{text-align:center}select#lesson{width:auto;max-width:100%;font:600 17px system-ui;letter-spacing:0;padding:10px;border:2px solid #aac8be;border-radius:12px;color:#17483d;background:white;margin:6px 0}</style><style>.diagnosis{background:#fff9ea;color:#193f38;text-align:left;padding:16px;border:1px solid #efd497;border-left:5px solid #dc9220;border-radius:14px;margin:12px 0;line-height:1.5;font:17px/1.5 system-ui;overflow-wrap:anywhere;scroll-margin-top:20px}.diagnosis .pair{display:flex;flex-wrap:wrap;gap:10px 24px;margin:10px 0}.diagnosis .pair span{display:block;font-size:14px;color:#52625b}.diagnosis .pair strong{font-size:25px}.diagnosis mark{background:#ffdc76;color:#342400;border-radius:4px}.diagnosis .label{font-size:14px;font-weight:750;color:#865015}.diagnosis .kind{font-weight:700;margin:6px 0}.diagnosis del{color:#9b4032}</style>
-<header><a href="../index.html">← My lessons</a><div class=logo><b>C</b> Spelling Gym</div><nav><button onclick="home()">Today</button><button onclick="report()">Progress</button><button id=lang onclick="zh=!zh;save();render()">中文提示</button></nav></header>
+<header><a href="../index.html">← My lessons</a><div class=logo><b>C</b> Spelling Gym</div><nav><a href="../index.html#phonics" style="color:inherit;font-weight:700">PhonicsGym</a><button onclick="home()">Today</button><button onclick="report()">Progress</button><button id=lang onclick="zh=!zh;save();render()">中文提示</button></nav></header>
 <div id=app></div><div id=notice role=status></div><footer>PROJECT C　 /　 SPELLING GYM　·　ARIA US　　<span id=storage></span></footer>
 <script>
 const $=id=>document.getElementById(id),pick=a=>a[Math.floor(random()*a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -22,7 +22,7 @@ function listen(slow=false){
  if(!voiced||teacher||screen!==1||typeof Audio==='undefined')return
  const status=$('notice');status.textContent=''
  const file=q.audio.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')
- const a=clip=new Audio('aria/'+file+'.mp3?v=4ac6e4c96bfbd548')
+ const a=clip=new Audio('aria/'+file+'.mp3?v=6ba56b9159850a2a')
  a.playbackRate=slow ? .76 : 1
  a.preservesPitch=true
  const issue=()=>{if(clip===a)status.textContent=t('Recording unavailable. Switch to Teacher or check the aria folder.','找不到录音，请切换教师模式或检查 aria 文件夹。')}
@@ -189,7 +189,7 @@ render()
 </script>
 <script>
 (()=>{if(!/^https?:$/.test(location.protocol))return
-const ver='4ac6e4c96bfbd548',base='../';let busy=false
+const ver='6ba56b9159850a2a',base='../';let busy=false
 async function check(){
  if(busy||document.hidden||!(screen===0))return
  busy=true
